@@ -1,0 +1,31 @@
+{
+    "name": "NowFrameWork.Template.Sample",
+    "rootNamespace": "Game",
+    "references": [
+        "NowFrameWork.Core",
+        "NowFrameWork.Unity",
+        "NowFrameWork.Assets",
+        "NowFrameWork.Assets.Addressables",
+        "NowFrameWork.Boot",
+    "NowFrameWork.Template",
+        "NowFrameWork.Boot.Addressables",
+        "NowFrameWork.Audio",
+        "NowFrameWork.Generated.AssetKeys",
+        "NowFrameWork.Input",
+        "NowFrameWork.Input.InputSystem",
+        "UniTask",
+        "NowFrameWork.UI.UGUI",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "Cinemachine"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

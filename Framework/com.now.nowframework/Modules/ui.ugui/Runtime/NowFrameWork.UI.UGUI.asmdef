@@ -1,0 +1,19 @@
+{
+  "name": "NowFrameWork.UI.UGUI",
+  "rootNamespace": "NowFrameWork.UI",
+  "references": [
+    "NowFrameWork.Core",
+    "NowFrameWork.Assets",
+    "UniTask",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
