@@ -11,7 +11,7 @@
 在目标工程 `Packages/manifest.json` 加一条：
 
 ```json
-"com.now.nowframework": "https://github.com/bit-Song/NowFrameWork.git?path=Framework/com.now.nowframework#template-pkg"
+"com.now.nowframework": "https://github.com/bit-Song/NowFrameWork.git?path=Framework/com.now.nowframework#framework-0.1.0"
 ```
 
 或 Package Manager → Add package from disk，选择本目录的 `package.json`。
