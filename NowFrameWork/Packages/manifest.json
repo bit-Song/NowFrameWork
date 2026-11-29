@@ -12,6 +12,7 @@
     "cn.tuanjie.codely.bridge": "1.0.91",
     "com.code-philosophy.hybridclr": "https://gitee.com/focus-creative-games/hybridclr_unity.git#v9.1.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#a77a1b4a89824fb6df293099de3060daf2a432c1",
+    "com.now.nowframework.template": "file:../../Framework/com.now.nowframework.template",
     "com.now.nowframework.assets": "file:../../Framework/com.now.nowframework.assets",
     "com.now.nowframework.assets.addressables": "file:../../Framework/com.now.nowframework.assets.addressables",
     "com.now.nowframework.audio": "file:../../Framework/com.now.nowframework.audio",

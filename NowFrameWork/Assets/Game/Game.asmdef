@@ -7,6 +7,7 @@
         "NowFrameWork.Assets",
         "NowFrameWork.Assets.Addressables",
         "NowFrameWork.Boot",
+    "NowFrameWork.Template",
         "NowFrameWork.Boot.Addressables",
         "NowFrameWork.Audio",
         "NowFrameWork.Generated.AssetKeys",
