@@ -36,3 +36,7 @@ NowFrameWork/Assets/docs/evidence/**/*.xml -text whitespace=cr-at-eol
 
 # Preserve upstream whitespace in the vendored DOTween distribution.
 NowFrameWork/Assets/Plugins/Demigiant/DOTween/** whitespace=-blank-at-eol,-blank-at-eof
+
+# 示例音频随包分发，必须保存真实字节（不走 LFS）
+Framework/com.now.nowframework/Modules/template/Samples~/**/*.wav -filter -diff -merge
+Framework/com.now.nowframework.template/Samples~/**/*.wav -filter -diff -merge
