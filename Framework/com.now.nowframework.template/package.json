@@ -4,6 +4,9 @@
   "displayName": "NowFrameWork Template",
   "description": "Boot 接入、GameEntry 门面与可运行模板示例。",
   "unity": "2022.3",
+  "samples": [
+    { "displayName": "Template", "description": "Boot + 页面/弹窗/Toast 的可运行示例", "path": "Samples~/Template" }
+  ],
   "dependencies": {
     "com.now.nowframework.core": "0.1.0",
     "com.now.nowframework.unity": "0.1.0",

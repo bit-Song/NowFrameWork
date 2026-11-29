@@ -1,0 +1,19 @@
+{
+  "name": "NowFrameWork.Template.Sample.Editor",
+  "rootNamespace": "NowFrameWork.Template.Sample.Editor",
+  "references": [
+    "NowFrameWork.Template.Sample",
+    "NowFrameWork.Template",
+    "Unity.Addressables",
+    "Unity.Addressables.Editor"
+  ],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
