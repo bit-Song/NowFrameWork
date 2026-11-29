@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NowFrameWork.Boot;
@@ -29,7 +30,7 @@ namespace Game.Localization
             Locale saved = source == SettingsLoadSource.Defaults ? null : locales.GetLocale(_settings.Value.Language);
             Locale system = saved == null ? new SystemLocaleSelector().GetStartupLocale(locales) : null;
             Locale selected = saved ?? system ?? locales.GetLocale(English);
-            if (selected == null) throw new InvalidOperationException("本地化样例缺少默认语言 " + English);
+            if (selected == null) { Debug.LogWarning("[Template] 本地化未配置，跳过语言选择"); return; }
             await ApplyAsync(selected, persist: false, ct);
         }
 
@@ -37,7 +38,7 @@ namespace Game.Localization
         {
             ct.ThrowIfCancellationRequested();
             Locale locale = LocalizationSettings.AvailableLocales.GetLocale(code);
-            if (locale == null) throw new ArgumentException("未配置语言 " + code, nameof(code));
+            if (locale == null) { Debug.LogWarning("[Template] 未配置语言 " + code); return UniTask.CompletedTask; }
             return ApplyAsync(locale, persist: true, ct);
         }
 
@@ -66,8 +67,7 @@ namespace Game.Localization
         {
             if (!handle.IsDone) await UniTask.WaitUntil(() => handle.IsDone, cancellationToken: ct);
             ct.ThrowIfCancellationRequested();
-            if (handle.Status != AsyncOperationStatus.Succeeded || handle.Result == null)
-                throw new InvalidOperationException("本地化资源加载失败", handle.OperationException);
+            if (handle.Status != AsyncOperationStatus.Succeeded || handle.Result == null) { Debug.LogWarning("[Template] 本地化资源未加载，跳过"); return; }
         }
     }
 }
