@@ -16,12 +16,7 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: f1121e6bc97f6d04d90776022a773f2f
-  m_SerializeEntries:
-  - m_GUID: a5d226ecec0606b4db32f4201d5e22d9
-    m_Address: Assets/Tests/Localization/FrameworkSample Shared Data.asset
-    m_ReadOnly: 1
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: e87353e72cb2aa34a84ba04388143dd3, type: 2}
   m_SchemaSet:

@@ -11,24 +11,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
   m_Name: PCRegression Remote
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   m_GroupName: PCRegression Remote
   m_Data:
     m_SerializedData: []
   m_GUID: 9f85633b135ff3048a6af25bbe1bc510
   m_SerializeEntries:
-  - m_GUID: 186346dfa20b2cc418f892a429e42482
-    m_Address: PCProbe/RemoteData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a4545a6bf8cb3134bb1ba3df7f15a0b2
     m_Address: Assets/HotUpdateDlls/HotUpdate.dll.bytes
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d3fefad71b72afe4f9aae5a2e86eda91
-    m_Address: PCProbe/RemoteScene
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

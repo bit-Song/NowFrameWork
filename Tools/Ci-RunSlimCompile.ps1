@@ -15,6 +15,12 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 $log = Join-Path $out 'compile.log'
 if (Test-Path $log) { Remove-Item $log -Force }
 
+# 清掉上一次的增量编译缓存，避免删除文件后残留 CS2001
+foreach ($cache in @('Library/Bee', 'Library/ScriptAssemblies')) {
+    $path = Join-Path $Project $cache
+    if (Test-Path $path) { Remove-Item $path -Recurse -Force }
+}
+
 Write-Host "[slim] 编译开始: $Project"
 $arguments = @('-batchmode', '-nographics', '-quit', '-projectPath', $Project, '-logFile', $log)
 $process = Start-Process -FilePath $editor -ArgumentList $arguments -Wait -PassThru -NoNewWindow

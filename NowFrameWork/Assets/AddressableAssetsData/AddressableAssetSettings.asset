@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 8f71fc8095b05914f89177acccbb595c
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 8179221b4921827da4e3a9532a673d04
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 1
   m_BundleLocalCatalog: 0
@@ -50,6 +50,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c5daf84eb58573d4a95e5f1661ca63c3, type: 2}
   - {fileID: 11400000, guid: c593e540ba0b56544bbd8869953b3030, type: 2}
   - {fileID: 11400000, guid: b325e103cd1a726448eba9a8df0249e1, type: 2}
+  - {fileID: 11400000, guid: ba93c745ddc6abc4385648600190dad2, type: 2}
   - {fileID: 11400000, guid: cfe38d61356d95a4eb90ce627d0193ac, type: 2}
   - {fileID: 11400000, guid: 0840a996e9cd15f4ca251e53141cebd2, type: 2}
   - {fileID: 11400000, guid: 215d138f4bfda7e46aaa7ee9a81a90e4, type: 2}
@@ -61,7 +62,7 @@ MonoBehaviour:
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
   m_ProfileSettings:
     m_Profiles:
-    - m_InheritedParent:
+    - m_InheritedParent: 
       m_Id: d0816c039c79b994d9fe358885ef3180
       m_ProfileName: Default
       m_Values:
@@ -75,7 +76,7 @@ MonoBehaviour:
         m_Value: E:/Soft/Server/phpStudy/phpstudy_pro/WWW/NowFrameWorkHotAsset/[BuildTarget]
       - m_Id: f36887781051b1843b5d4e56eb142115
         m_Value: http://localhost/NowFrameWorkHotAsset/[BuildTarget]
-    - m_InheritedParent:
+    - m_InheritedParent: 
       m_Id: cb58b4a796a88f74eb1cc264ada8b010
       m_ProfileName: PCRegression
       m_Values:
