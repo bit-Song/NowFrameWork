@@ -23,3 +23,16 @@ Boot 接入与 `GameEntry` 门面。安装后配合框架包使用。
 
 - UiRoot 与 EventSystem 由 Boot 自动创建，无需手动摆。
 - 业务代码只调用 `GameEntry.OpenPanelAsync` / `ClosePanelAsync`。
+
+## 示例（Samples~/Template）
+
+Package Manager 里 Import **Template** 示例后：
+
+1. 菜单 **NowFrameWork → Template → 配置示例工程**
+   - 登记 Home / Modules / Settings / Toast / Cube / Config / Fixture / bgm / sfx 的 Addressables 地址
+   - 把 Template.scene 加入构建列表
+2. 打开 `Scenes/Template.scene`，Play。
+
+示例会创建 UiRoot 与 EventSystem，并演示页面、弹窗、Toast、资源、池、场景、事件、计时器、HFSM、音频、本地化、输入。
+
+> 示例资产保留原 GUID，仅用于新工程导入；不要在已有完整示例的工程里重复导入。
