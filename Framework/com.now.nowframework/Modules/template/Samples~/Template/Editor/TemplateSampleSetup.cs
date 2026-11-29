@@ -25,8 +25,8 @@ namespace NowFrameWork.Template.Sample.Editor
             Add(settings, root + "/Game/FrameworkTemplate/Content/Cube.prefab", "FrameworkTemplate/Prefab");
             Add(settings, root + "/Game/FrameworkTemplate/Content/ExampleConfig.txt", "FrameworkTemplate/Config");
             Add(settings, root + "/Game/FrameworkTemplate/Content/FrameworkTemplateFixture.scene", "FrameworkTemplate/Scene");
-            Add(settings, root + "/Game/FrameworkTemplate/Content/bgm.wav", "audio/bgm");
-            Add(settings, root + "/Game/FrameworkTemplate/Content/sfx.wav", "audio/sfx");
+            Add(settings, root + "/Game/Audio/bgm.wav", "audio/bgm");
+            Add(settings, root + "/Game/Audio/sfx.wav", "audio/sfx");
 
             AssetDatabase.SaveAssets();
             AddScene(root + "/Scenes/Template.scene");
