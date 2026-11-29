@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "NowFrameWork.EditorTools",
   "rootNamespace": "NowFrameWork.EditorTools",
   "references": [
@@ -6,7 +6,7 @@
     "UnityEngine.TestRunner",
     "Unity.Addressables",
     "Unity.ResourceManager",
-    "NowFrameWork.AssetTest",
+    
     "Game",
     "NowFrameWork.FrameworkTemplate",
     "NowFrameWork.Localization.Sample",
@@ -35,3 +35,4 @@
   "versionDefines": [],
   "noEngineReferences": false
 }
+

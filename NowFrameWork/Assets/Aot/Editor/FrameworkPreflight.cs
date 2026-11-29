@@ -127,10 +127,6 @@ namespace NowFrameWork.EditorTools
                 }
                 foreach (var flow in root.GetComponentsInChildren<BootFlow>(true))
                     CheckBoot(flow, catalog, issues, sceneAsset);
-                foreach (var ui in root.GetComponentsInChildren<UiFlowSample>(true))
-                    CheckUi(ui, catalog, issues, sceneAsset, "_panelAddress");
-                foreach (var ui in root.GetComponentsInChildren<UiWindowsSample>(true))
-                    CheckUi(ui, catalog, issues, sceneAsset, "_homePrefab", "_inventoryPrefab", "_settingsPrefab", "_confirmPrefab");
             }
         }
 
@@ -173,57 +169,6 @@ namespace NowFrameWork.EditorTools
                 string updateKey = so.FindProperty("_updateKey").stringValue;
                 if (string.IsNullOrWhiteSpace(updateKey) || catalog.Find(updateKey).Count == 0)
                     Add("ADDR001", "Update Key 须匹配已参与构建的 Addressables 地址、GUID 或标签: " + updateKey);
-            }
-        }
-
-        static void CheckUi(MonoBehaviour sample, CatalogIndex catalog, List<Issue> issues, SceneAsset sceneAsset,
-            params string[] fields)
-        {
-            using var so = new SerializedObject(sample);
-            void Add(string code, string message) => Report(issues, sample.gameObject, sceneAsset, code, message);
-            var root = so.FindProperty("_rootPrefab").objectReferenceValue as UiRoot;
-            if (root == null || !PrefabUtility.IsPartOfPrefabAsset(root))
-                Add("UI001", "Root Prefab 必须引用 Prefab 资产上的 UiRoot");
-            else
-            {
-                using var rootSettings = new SerializedObject(root);
-                var safeArea = rootSettings.FindProperty("_safeArea").objectReferenceValue as Transform;
-                if (root.Canvas == null || root.Canvas.transform != root.transform || safeArea == null ||
-                    safeArea == root.transform || !safeArea.IsChildOf(root.transform))
-                    Add("UI002", "UiRoot 缺少自身 Canvas 或有效的安全区容器");
-                else if (root.Canvas.renderMode == RenderMode.WorldSpace ||
-                    (root.Canvas.renderMode == RenderMode.ScreenSpaceCamera && root.Canvas.worldCamera == null) ||
-                    root.Canvas.sortingOrder < -32768 || root.Canvas.sortingOrder > 8191)
-                    Add("UI002", "UiRoot 的 Canvas 模式、相机或排序超出运行时支持范围");
-
-                try
-                {
-                    var page = root.GetLayer(UiLayer.Page);
-                    var popup = root.GetLayer(UiLayer.Popup);
-                    var toast = root.GetLayer(UiLayer.Toast);
-                    if (page == popup || page == toast || popup == toast)
-                        Add("UI002", "UiRoot 的页面、弹窗和提示层必须引用不同容器");
-                }
-                catch (InvalidOperationException error) { Add("UI002", error.Message); }
-            }
-
-            var reference = so.FindProperty("_eventSystem");
-            var events = reference.objectReferenceValue as EventSystem;
-            if (events == null && reference.objectReferenceInstanceIDValue == 0 && root != null)
-                events = root.EventSystem;
-            if (events == null || !events.enabled || (!EditorUtility.IsPersistent(events) && !events.gameObject.activeInHierarchy))
-                Add("UI003", "需要启用的 EventSystem，来自场景或 UiRoot Prefab");
-            else if (events.GetComponents<BaseInputModule>().Count(module => module.enabled) > 1)
-                Add("UI003", "同一 EventSystem 启用了多套输入模块");
-
-            foreach (string field in fields)
-            {
-                string key = so.FindProperty(field).stringValue;
-                string path = CheckAsset(catalog, key, field, typeof(GameObject), Add);
-                if (path == null) continue;
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                if (prefab == null || !PrefabUtility.IsPartOfPrefabAsset(prefab) || prefab.GetComponent<UiView>() == null)
-                    Add("UI004", field + " 指向的 Prefab 根缺少 UiView: " + path);
             }
         }
 

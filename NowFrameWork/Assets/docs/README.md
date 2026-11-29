@@ -1,5 +1,7 @@
 # NowFrameWork Unity 通用框架设计与路线图
 
+> **精简分支 `slim`**：已移除测试与演示，只保留框架包、Boot、GameEntry 与 `FrameworkTemplate` 示例；验证方式为编译 + 模板手动冒烟，详见 [38 精简版说明](05-进度与评审/38-精简版说明.md)。
+>
 > 内核、资源、存储、Boot、UI、音频、输入、本地化、GameEntry 与 Core 层级状态机均已实现。主工程无图形 EditMode **483/483** 通过（2026-11-26）；GitHub Actions 回归与失败归档验收通过；Windows 发布恢复（HTTP/坏文件/断流/强杀）通过；Android 真机输入/UI/本地化/音频播放通过，iOS 未开始。 [当前进度](05-进度与评审/15-进度与下一步.md) · [审查记录](05-进度与评审/16-框架审查与修复记录.md)
 > 目标平台：Android、iOS、PC（电脑端首版为 Windows x64）｜ 项目维度：2D 与 3D
 
